@@ -87,7 +87,7 @@ export function Contact() {
                 </span>
                 <ArrowUpRight size={15} />
               </a>
-              <a href="/Hamza_Uzzaman_Resume.pdf" download="Hamza-Uzzaman-Resume.pdf">
+              <a href="/Hamza_Uzzaman.pdf" download="Hamza-Uzzaman-Resume.pdf">
                 <BriefcaseBusiness size={17} />
                 <span>
                   <small>RESUME</small>DOWNLOAD PDF

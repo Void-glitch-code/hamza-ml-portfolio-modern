@@ -30,7 +30,7 @@ export function WelcomeIntro() {
           EXPLORE PROJECTS <ArrowUpRight size={16} />
         </NavLink>
         <a
-          href="/Hamza_Uzzaman_Resume.pdf"
+          href="/Hamza_Uzzaman.pdf"
           download="Hamza-Uzzaman-Resume.pdf"
           className="button button-ghost"
         >
