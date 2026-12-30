@@ -62,7 +62,7 @@ pnpm-debug.log*
 *.sqlite
 *.sqlite3
 *.db
-data/
+/data/
 uploads/
 media/
 
