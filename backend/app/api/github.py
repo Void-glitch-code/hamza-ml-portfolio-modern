@@ -15,11 +15,19 @@ router = APIRouter(
 async def github_overview():
     try:
         return await get_github_overview()
-
     except httpx.HTTPStatusError as error:
+        response = error.response
+        print(
+            "GitHub error:",
+            response.status_code,
+            error.request.url,
+            response.text[:300],
+            "remaining:", response.headers.get("x-ratelimit-remaining"),
+            flush=True,
+        )
         raise HTTPException(
             status_code=502,
-            detail="GitHub API returned an error",
+            detail=f"GitHub API returned {response.status_code}",
         ) from error
 
     except httpx.RequestError as error:
