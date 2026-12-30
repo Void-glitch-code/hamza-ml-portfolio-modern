@@ -1,5 +1,5 @@
-
 import asyncio
+import os
 import time
 
 import httpx
@@ -31,6 +31,10 @@ async def get_github_overview():
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     }
+
+    token = os.getenv("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
 
     async with httpx.AsyncClient(
         timeout=10.0,
