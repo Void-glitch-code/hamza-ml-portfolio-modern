@@ -1,0 +1,506 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+
+body .app { --line: #f5f5f5; --ink: #0a0a0a; --paper: #f7f5f0; --red: #e5322d; background: var(--ink); }
+html, body { background: #0a0a0a; }
+
+/* Headings */
+body .app h1, body .app h2, body .app h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: .01em; line-height: 1.05; text-transform: uppercase; }
+body .app .gradient-text, body .app .muted-text, body .app .hero-period { background: none; color: var(--red); -webkit-text-fill-color: var(--red); }
+
+/* Hero as two manga panels */
+body .app .hero-grid { gap: 14px; align-items: stretch; min-height: 0; padding: 24px 0 48px; }
+body .app .hero-grid::before { display: none; }
+body .app .hero-copy, body .app .hero-profile-wrap { background: var(--paper); color: var(--ink); border: 4px solid #fff; outline: 3px solid var(--ink); outline-offset: -7px; }
+body .app .hero-copy { padding: clamp(24px, 4vw, 52px); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }
+body .app .hero-copy h1 { font-size: clamp(46px, 6vw, 88px); color: var(--ink); }
+body .app .hero-lead, body .app .hero-lead strong, body .app .eyebrow, body .app .hero-meta { color: var(--ink); }
+body .app .hero-profile-wrap { max-width: none; padding: 7px; display: flex; flex-direction: column; }
+body .app .hero-profile-frame { width: 100%; flex: 1; aspect-ratio: auto; min-height: 360px; border: 0; border-radius: 0; padding: 0; box-shadow: none; background: #000; }
+body .app .hero-profile-image { border-radius: 0; position: absolute; inset: 0; }
+body .app .profile-caption { display: none; }
+
+/* Panels, buttons, strips */
+body .app .glass, body .app .project-card, body .app .project-visual { background: #111; border: 3px solid #f5f5f5; border-radius: 0; box-shadow: none; }
+body .app .project-card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--red); }
+body .app .button, body .app .chat-launcher { border-radius: 0; border: 3px solid var(--ink); font: 400 16px "Anton", Impact, sans-serif; letter-spacing: .04em; }
+body .app .button-primary, body .app .chat-launcher, body .app .chat-bubble.user { background: var(--red); color: #fff; }
+body .app .button-ghost { background: var(--paper); color: var(--ink); }
+body .app .bottom-cta .button-ghost { color: var(--ink); }
+body .app .marquee-strip { background: var(--red); color: #fff; border: 0; transform: rotate(-1deg); font-size: 13px; }
+body .app .marquee-track b { color: var(--ink); }
+body .app .nav-links { border: 3px solid #fff; border-radius: 0; background: var(--ink); }
+body .app .nav-links a { border-radius: 0; }
+body .app .nav-links a.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+@media (max-width: 720px) {
+  body .app .hero-copy { clip-path: none; }
+}
+
+
+/* --------------------------------------------------------------------------
+   Manga portfolio system — shared pages, book opening and assistant
+   -------------------------------------------------------------------------- */
+body .app {
+  --ink: #090909;
+  --paper: #f7f5f0;
+  --red: #e5322d;
+  --line: #3a3a3a;
+  --white: #f7f5f0;
+  color: var(--paper);
+  background: var(--ink);
+}
+body .app .page-shell { position: relative; }
+body .app .section-label {
+  color: #bdbdbd;
+  border-color: #555;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+body .app .section-label i { color: var(--red); }
+body .app .chapter-label-main { display: inline-flex; align-items: center; gap: 8px; }
+body .app .chapter-label-main i { display: inline-grid; place-items: center; min-width: 24px; min-height: 22px; padding: 0 5px; color: #fff; background: var(--red); font-style: normal; }
+body .app .chapter-label-right { text-align: right; }
+body .app .page-intro p,
+body .app .project-detail-hero p,
+body .app .project-story p,
+body .app .about-copy p,
+body .app .contact-card > a,
+body .app .availability p,
+body .app .github-profile p,
+body .app .event-row a,
+body .app .event-detail,
+body .app .repo-row small { color: #c5c5c5; }
+body .app .page-intro h1,
+body .app .project-detail-hero h1,
+body .app .about-layout h2,
+body .app .featured-heading h2,
+body .app .bottom-cta h2 { color: var(--paper); }
+body .app .page-intro h1 span,
+body .app .project-detail-hero h1 span { color: var(--red); }
+body .app .inner-page { padding-bottom: 76px; }
+
+/* Navigation and identity */
+body .app .site-header {
+  background: rgba(9,9,9,.9);
+  border-bottom: 1px solid #333;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+body .app .nav-links {
+  border: 2px solid var(--paper);
+  background: var(--ink);
+  box-shadow: 5px 5px 0 var(--red);
+}
+body .app .nav-links a { color: #d0d0d0; }
+body .app .nav-links a:hover,
+body .app .nav-links a.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+body .app .nav-links a:focus-visible,
+body .app a:focus-visible,
+body .app button:focus-visible,
+body .app input:focus-visible,
+body .app textarea:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* Chapter and profile sheet */
+body .app .character-sheet {
+  margin: 88px 0 28px;
+  padding: clamp(22px, 4vw, 42px);
+  color: var(--ink);
+  background:
+    radial-gradient(#c8c5bf .65px, transparent .8px) 0 0 / 5px 5px,
+    var(--paper);
+  border: 4px solid #fff;
+  outline: 2px solid var(--ink);
+}
+body .app .character-sheet .section-label { color: #333; border-color: #999; }
+body .app .character-sheet .section-label i { color: var(--red); }
+body .app .character-sheet h2 {
+  margin: 28px 0 20px;
+  color: var(--ink);
+  font-size: clamp(42px, 7vw, 76px);
+}
+body .app .character-sheet h2 span { color: var(--red); }
+body .app .character-sheet-body {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+body .app .character-sheet-stamp {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  min-height: 150px;
+  text-align: center;
+  color: var(--red);
+  border: 3px solid var(--red);
+  transform: rotate(-3deg);
+}
+body .app .character-sheet-stamp > span { font: 400 62px/.9 "Anton", Impact, sans-serif; }
+body .app .character-sheet-stamp small { color: var(--ink); font-size: 9px; line-height: 1.5; }
+body .app .character-sheet-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 8px;
+}
+body .app .character-sheet-skills > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 12px;
+  color: var(--ink);
+  border-bottom: 2px solid #222;
+  font: 12px "DM Mono", monospace;
+}
+body .app .character-sheet-skills small { color: var(--red); font-size: 9px; }
+
+/* Speech bubble contact banner */
+body .app .bottom-cta {
+  background: var(--paper);
+  color: var(--ink);
+  border: 4px solid #fff;
+  outline: 2px solid var(--ink);
+}
+body .app .bottom-cta::before { color: rgba(0,0,0,.055); }
+body .app .bottom-cta h2,
+body .app .bottom-cta .cta-copy p { color: var(--ink); }
+body .app .bottom-cta h2 .gradient-text { color: var(--red); -webkit-text-fill-color: var(--red); }
+body .app .bottom-cta .cta-eyebrow,
+body .app .bottom-cta .cta-index { color: #333; }
+body .app .contact-speech {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  max-width: 260px;
+  padding: 10px 13px;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid var(--ink);
+  font-size: 9px;
+  transform: rotate(2deg);
+}
+body .app .contact-speech::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -10px;
+  width: 14px;
+  height: 14px;
+  background: var(--red);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: skewY(28deg) rotate(18deg);
+}
+body .app .bottom-cta .button-primary { background: var(--red); border-color: var(--ink); color: #fff; }
+
+/* Project and detail pages */
+body .app .project-story,
+body .app .project-stack-card,
+body .app .contact-card,
+body .app .message-form,
+body .app .activity-panel,
+body .app .github-profile,
+body .app .projects-note {
+  background: #111;
+  border: 3px solid var(--paper);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #333;
+}
+body .app .project-story > span,
+body .app .project-detail-bottom > div > span,
+body .app .project-stack-card > span { color: #aaa; }
+body .app .project-story h2,
+body .app .panel-heading h3 { color: var(--paper); }
+body .app .project-highlight-list { color: var(--paper); }
+body .app .project-highlight-list svg { color: var(--red); }
+body .app .project-detail-actions .button-primary { background: var(--red); color: #fff; border-color: var(--paper); }
+body .app .project-detail-actions .button-ghost { background: transparent; color: var(--paper); border-color: var(--paper); }
+body .app .back-link,
+body .app .inline-link,
+body .app .round-link { color: var(--paper); border-color: #aaa; }
+body .app .round-link:hover { background: var(--red); color: #fff; border-color: var(--red); }
+body .app .project-card { background: #111; border: 3px solid var(--paper); }
+body .app .project-card:hover { border-color: var(--red); box-shadow: 8px 8px 0 var(--red); }
+body .app .project-visual { border: 2px solid var(--paper); }
+body .app .project-status { background: var(--red); color: #fff; }
+body .app .project-sfx { margin-top: -18px; }
+
+/* Activity and contact details */
+body .app .github-profile > img { border: 2px solid var(--paper); border-radius: 0; }
+body .app .github-stats strong { color: var(--paper); }
+body .app .event-icon { color: var(--red); border-color: #777; }
+body .app .event-row,
+body .app .repo-row { border-color: #444; }
+body .app .contact-card > a { border-color: #444; }
+body .app .contact-card > a > svg:first-child { color: var(--red); }
+body .app .message-form label { color: #d0d0d0; }
+body .app .message-form input,
+body .app .message-form textarea,
+body .app .chat-input input {
+  color: var(--paper);
+  background: #090909;
+  border: 2px solid #777;
+  border-radius: 0;
+}
+body .app .message-form input::placeholder,
+body .app .message-form textarea::placeholder,
+body .app .chat-input input::placeholder { color: #888; }
+body .app .message-form .button-primary { background: var(--red); color: #fff; border-color: var(--paper); }
+body .app .form-note { color: #ddd; }
+
+/* Footer */
+body .app .site-footer {
+  border-top: 3px solid var(--paper);
+  background: #090909;
+}
+body .app .footer-name { color: var(--paper); font-family: "Anton", Impact, sans-serif; letter-spacing: .04em; }
+body .app .footer-tagline,
+body .app .footer-meta { color: #aaa; }
+body .app .footer-social a { border: 1px solid #777; border-radius: 0; }
+body .app .footer-social a:hover { color: #fff; background: var(--red); border-color: var(--red); }
+
+/* Book opening */
+.book-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.2vh, 24px);
+  overflow: hidden;
+  padding: 24px;
+  color: var(--paper);
+  background:
+    radial-gradient(#555 .65px, transparent .85px) 0 0 / 6px 6px,
+    #090909;
+}
+.book-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background: repeating-linear-gradient(118deg, transparent 0 34px, #fff 35px, transparent 36px 70px);
+  mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+}
+.opening-speedlines {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  opacity: .18;
+  background: repeating-conic-gradient(from 8deg at 50% 50%, transparent 0deg 5deg, #fff 5.2deg 5.35deg, transparent 5.6deg 10deg);
+  mask-image: radial-gradient(ellipse, transparent 20%, #000 76%, transparent 100%);
+}
+.opening-topline,
+.book-hint {
+  position: relative;
+  z-index: 1;
+  width: min(900px, 100%);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #bcbcbc;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+.book-stage { position: relative; z-index: 1; width: min(900px, 100%); }
+.book-spread {
+  position: relative;
+  width: 100%;
+  min-height: min(570px, 65vh);
+  overflow: hidden;
+  perspective: 1400px;
+  color: var(--ink);
+  background:
+    radial-gradient(#c7c3bb .6px, transparent .8px) 0 0 / 5px 5px,
+    var(--paper);
+  border: 5px solid #fff;
+  box-shadow: 12px 12px 0 var(--red), 18px 18px 0 #000;
+}
+.book-gutter {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #0002, transparent);
+  pointer-events: none;
+}
+.book-page {
+  min-height: min(570px, 65vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(22px, 4vw, 48px);
+}
+.book-page-kicker,
+.book-page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #333;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+.book-page-content {
+  display: grid;
+  grid-template-columns: 1fr .82fr;
+  gap: clamp(18px, 4vw, 48px);
+  align-items: center;
+}
+.book-page-copy h1 {
+  margin: 0;
+  max-width: 600px;
+  color: var(--ink);
+  font: 400 clamp(48px, 8vw, 100px)/.94 "Anton", Impact, sans-serif;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+}
+.book-page-copy h1 span { color: var(--red); }
+.book-page-copy p {
+  max-width: 440px;
+  margin: 22px 0 0;
+  color: #333;
+  font-size: clamp(13px, 1.5vw, 17px);
+  line-height: 1.75;
+}
+.book-art { position: relative; min-width: 0; }
+.book-art img {
+  width: 100%;
+  max-height: 390px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+  filter: grayscale(1) contrast(1.15);
+  border: 4px solid var(--ink);
+}
+.book-art-stamp {
+  position: absolute;
+  right: -10px;
+  bottom: 18px;
+  padding: 9px 12px;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid var(--ink);
+  font: 14px "DM Mono", monospace;
+  transform: rotate(-5deg);
+}
+.book-panel-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font: 12px/1.7 "DM Mono", monospace;
+}
+.book-panel-number {
+  color: var(--red);
+  font: 400 76px/.9 "Anton", Impact, sans-serif;
+}
+.book-work-list { display: grid; gap: 12px; }
+.book-work-list span {
+  padding: 13px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 10px;
+  box-shadow: 4px 4px 0 var(--red);
+}
+.book-page-footer { padding-top: 14px; border-top: 2px solid var(--ink); }
+.book-red { color: var(--red); }
+.book-controls { position: relative; z-index: 1; width: min(900px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.book-progress { display: flex; gap: 6px; }
+.book-progress span { width: 28px; height: 4px; background: #555; }
+.book-progress span.active { background: var(--red); }
+.book-control-actions { display: flex; gap: 10px; }
+.book-control-actions button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  color: var(--paper);
+  background: transparent;
+  border: 2px solid var(--paper);
+  cursor: pointer;
+  font: 400 14px "Anton", Impact, sans-serif;
+  letter-spacing: .04em;
+}
+.book-control-actions .book-next { color: #fff; background: var(--red); border-color: var(--red); }
+.book-hint { justify-content: center; color: #888; font-size: 8px; }
+
+/* Chatbot / Sumi */
+body .app .chat-launcher {
+  right: 22px;
+  bottom: 20px;
+  min-height: 58px;
+  gap: 10px;
+  padding: 7px 15px 7px 8px;
+  color: #fff;
+  background: var(--red);
+  border: 3px solid var(--paper);
+  box-shadow: 5px 5px 0 #000;
+  font-size: 13px;
+}
+body .app .chat-launcher:hover { background: #b91f1b; }
+body .app .chat-launcher .sumi-avatar { flex: 0 0 auto; }
+body .app .chat-window {
+  right: 22px;
+  bottom: 90px;
+  color: var(--paper);
+  background: #101010;
+  border: 3px solid var(--paper);
+  box-shadow: 8px 8px 0 var(--red);
+}
+body .app .chat-header { border-bottom: 2px solid #555; }
+body .app .chat-avatar { width: 48px; height: 48px; border: 2px solid var(--paper); }
+body .app .chat-header strong { color: var(--paper); font: 400 16px "Anton", Impact, sans-serif; letter-spacing: .04em; }
+body .app .chat-header small { color: #bbb; }
+body .app .chat-header button { width: 36px; height: 36px; border: 1px solid #777; }
+body .app .chat-context { color: #ccc; border-color: #444; line-height: 1.5; }
+body .app .chat-context svg { color: var(--red); flex: 0 0 auto; }
+body .app .chat-message-row { display: flex; align-items: end; gap: 7px; }
+body .app .chat-message-row.user { justify-content: end; }
+body .app .chat-message-row.assistant { justify-content: start; }
+body .app .chat-bubble {
+  max-width: min(82%, 290px);
+  padding: 11px 13px;
+  color: #eee;
+  background: #242424;
+  border: 1px solid #555;
+  border-radius: 0;
+  font-size: 12px;
+}
+body .app .chat-bubble.user { color: #fff; background: var(--red); border-color: var(--red); }
+body .app .chat-bubble.assistant { color: #eee; }
+body .app .chat-bubble.typing { display: flex; gap: 5px; }
+body .app .chat-bubble.typing i { background: var(--red); }
+body .app .quick-questions button {
+  color: var(--paper);
+  background: #171717;
+  border: 1px solid #777;
+  border-radius: 0;
+}
+body .app .quick-questions button:hover { border-color: var(--red); color: #fff; }
+body .app .chat-input { border-color: #444; }
+body .app .chat-input button { width: 38px; color: #fff; background: var(--red); }
+body .app .chat-foot { color: #888; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-speedlines { opacity: .07; }
+  .sumi-avatar animate { display: none; }
+}
